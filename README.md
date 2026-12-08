@@ -1,16 +1,5 @@
 # Troubleshooting Industrial VFD (Variable Frequency Drive) Panel Wiring and Parameterization
 
-A Virtual Labs style interactive web experiment for diagnosing VFD panel wiring faults and drive parameter errors.
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1a77ab?style=flat-square)]([GITHUB PAGES LINK])
-
-## 🖼️ Screenshot
-
-![Screenshot](screenshots/home.png)
-
 ## 📘 About the Project
 
 This virtual experiment teaches how to inspect, diagnose, and fix wiring faults and parameter errors in an industrial Variable Frequency Drive (VFD) panel. Students learn VFD working principles, safe isolation and DC bus discharge checks, terminal wiring, fault code analysis, and nameplate parameterization for a 3.7 kW, 415 V, 7.5 A, 50 Hz, 4-pole, 1440 rpm induction motor.
@@ -87,18 +76,18 @@ VR-Project/
 - Configure drive parameters (`P01`–`P05`) from motor nameplate data to restore safe forward operation.
 
 ## 👨‍💻 Author
-
-- **Name:** [Priyanshi]
-- **Roll No :** [2507340130046]
-- **Branch and Semester:** [Information Technology, 3rd]
-- **College:** [Rajkiya Engineering College, Banda]
-- **University:** [Dr. A.P.J. Abdul Kalam Technical University (AKTU)]
-- **Guide / Supervisor:** [Dr. Ashutosh Tiwari]
-- **Email:** [shuklapriyanshi0307@gmail.com]
+- | Detail | Information |
+- | **Name:** | [Priyanshi] |
+- | **Roll No :** | [2507340130046] |
+- | **Branch and Semester:** | [Information Technology, 3rd] |
+- | **College:** | [Rajkiya Engineering College, Banda] |
+- | **University:** | [Dr. A.P.J. Abdul Kalam Technical University (AKTU)] |
+- | **Guide / Supervisor:** | [Dr. Ashutosh Tiwari] |
+- | **Email:** | [shuklapriyanshi0307@gmail.com] |
 
 ## 🙏 Acknowledgements
 
-I thank **[Dr.Ashutosh Tiwari]**, the Department, and **[Rajkiya Engineering College, Banda]** for their guidance and support during this project.
+I thank **Dr.Ashutosh Tiwari**, the Department, and **Rajkiya Engineering College, Banda** for their guidance and support during this project.
 
 The page layout is inspired by the Virtual Labs (Ministry of Education, Government of India) experiment format ([https://www.vlab.co.in](https://www.vlab.co.in)). This is an independent student project and is not affiliated with Virtual Labs.
 
