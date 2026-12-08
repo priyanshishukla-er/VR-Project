@@ -77,6 +77,7 @@ VR-Project/
 
 ## 👨‍💻 Author
 - | Detail | Information |
+  |---|---|
 - | **Name:** | [Priyanshi] |
 - | **Roll No :** | [2507340130046] |
 - | **Branch and Semester:** | [Information Technology, 3rd] |
