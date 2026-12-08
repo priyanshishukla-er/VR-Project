@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting Industrial VFD (Variable Frequency Drive) Panel Wiring and Parameterization | VFD Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to experiment content</a>
+
+  <header class="site-header">
+    <div class="header-left">
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="true"
+        aria-controls="tab-nav"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="header-divider" aria-hidden="true"></span>
+
+      <a href="#aim" class="logo-block" aria-label="VFD Lab Home">
+        <svg class="logo-icon" width="42" height="36" viewBox="0 0 42 36" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="38" height="24" rx="3" stroke="#1a77ab" stroke-width="2.4" fill="var(--bg)"></rect>
+          <path d="M7 16 L12 16 L15 9 L19 22 L23 11 L26 16 L35 16" stroke="#e0600b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="15" y1="27" x2="27" y2="27" stroke="#1a77ab" stroke-width="2.4" stroke-linecap="round"></line>
+          <line x1="21" y1="27" x2="21" y2="33" stroke="#1a77ab" stroke-width="2.4"></line>
+          <line x1="12" y1="33" x2="30" y2="33" stroke="#1a77ab" stroke-width="2.4" stroke-linecap="round"></line>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-title">VFD Lab</span>
+          <span class="logo-subtitle">Industrial Automation Virtual Lab</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">☀</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="orange-bar" aria-hidden="true"></div>
+
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href="#aim">Electrical Engineering</a></li>
+      <li aria-hidden="true">&gt;</li>
+      <li><a href="#aim">Industrial Automation</a></li>
+      <li aria-hidden="true">&gt;</li>
+      <li aria-current="page">Experiments</li>
+    </ol>
+  </nav>
+
+  <div class="lab-shell" id="lab-shell">
+    <aside class="sidebar" id="sidebar">
+      <nav id="tab-nav" class="tab-list" role="tablist" aria-label="Experiment sections">
+        <button type="button" class="tab-btn active" role="tab" id="tab-aim" data-tab="aim" aria-selected="true" aria-controls="panel-aim">Aim</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-theory" data-tab="theory" aria-selected="false" aria-controls="panel-theory">Theory</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-pretest" data-tab="pretest" aria-selected="false" aria-controls="panel-pretest">Pretest</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-procedure" data-tab="procedure" aria-selected="false" aria-controls="panel-procedure">Procedure</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-simulation" data-tab="simulation" aria-selected="false" aria-controls="panel-simulation">Simulation</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-posttest" data-tab="posttest" aria-selected="false" aria-controls="panel-posttest">Posttest</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-references" data-tab="references" aria-selected="false" aria-controls="panel-references">References</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-feedback" data-tab="feedback" aria-selected="false" aria-controls="panel-feedback">Feedback</button>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <header class="experiment-header">
+        <h1 class="experiment-title">
+          Troubleshooting Industrial VFD (Variable Frequency Drive) Panel Wiring and Parameterization
+        </h1>
+      </header>
+
+      <!-- 1. AIM -->
+      <section id="panel-aim" class="tab-panel active" role="tabpanel" aria-labelledby="tab-aim">
+        <h2>Aim</h2>
+        <p class="lead-statement">
+          To troubleshoot wiring faults and parameter errors in an industrial Variable Frequency Drive (VFD) panel and restore correct motor operation.
+        </p>
+
+        <h3>Learning Outcomes</h3>
+        <p>Upon completing this virtual experiment, you will be able to:</p>
+        <ul class="styled-list">
+          <li>Explain how a VFD controls AC induction motor speed via output frequency and pole count (N<sub>s</sub> = 120f / P) while preserving constant V/f magnetic flux.</li>
+          <li>Identify three-phase power terminals (R, S, T, U, V, W, PE, DC+/BR) and control terminals (DI1, CM, +24V, AI1, RO) on an industrial drive panel.</li>
+          <li>Apply safe electrical isolation, Lockout/Tagout (LOTO), and DC bus capacitor discharge verification before inspecting drive hardware.</li>
+          <li>Diagnose common VFD fault trips (OC, OV, UV, OL, OH, GF, PF) and distinguish physical wiring errors from parameter misconfigurations.</li>
+          <li>Configure motor nameplate data and ramp parameters (P01–P05) to restore forward, stable, rated motor operation.</li>
+        </ul>
+      </section>
+
+      <!-- 2. THEORY -->
+      <section id="panel-theory" class="tab-panel" role="tabpanel" aria-labelledby="tab-theory" hidden>
+        <h2>Theory</h2>
+
+        <h3>1. How a Variable Frequency Drive (VFD) Works</h3>
+        <p>
+          An industrial AC induction motor normally runs at a nearly fixed speed dictated by the utility supply frequency and the number of stator poles. A Variable Frequency Drive (VFD) converts fixed-frequency, fixed-voltage three-phase AC mains into a variable-frequency, variable-voltage PWM output to precisely control motor speed, torque, and acceleration/deceleration ramps.
+        </p>
+        <div class="formula-box">
+          <p class="formula-main">N<sub>s</sub> = (120 &times; f) / P</p>
+          <p class="formula-caption">
+            Where <strong>N<sub>s</sub></strong> is synchronous speed (rpm), <strong>f</strong> is VFD output frequency (Hz), and <strong>P</strong> is the number of motor stator poles. For a 4-pole motor at 50 Hz, N<sub>s</sub> = 1500 rpm (rated shaft speed &approx; 1440 rpm after ~4% slip).
+          </p>
+        </div>
+
+        <h3>2. VFD Power &amp; Control Architecture</h3>
+        <div class="diagram-card">
+          <svg class="theory-svg" viewBox="0 0 820 270" role="img" aria-label="VFD block diagram showing Mains to Rectifier to DC Bus to Inverter to Motor, plus Control Board">
+            <defs>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"></path>
+              </marker>
+              <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--orange)"></path>
+              </marker>
+            </defs>
+
+            <!-- Mains -->
+            <rect x="16" y="34" width="115" height="76" rx="8" class="svg-box"></rect>
+            <text x="73" y="64" text-anchor="middle" class="svg-title">3~ Mains</text>
+            <text x="73" y="83" text-anchor="middle" class="svg-sub">415 V, 50 Hz</text>
+            <text x="73" y="100" text-anchor="middle" class="svg-sub">(R, S, T)</text>
+
+            <line x1="131" y1="72" x2="173" y2="72" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#arrow-blue)"></line>
+
+            <!-- Rectifier -->
+            <rect x="176" y="34" width="122" height="76" rx="8" class="svg-box"></rect>
+            <text x="237" y="64" text-anchor="middle" class="svg-title">Rectifier</text>
+            <text x="237" y="83" text-anchor="middle" class="svg-sub">3-Phase Diode</text>
+            <text x="237" y="100" text-anchor="middle" class="svg-sub">AC &rarr; DC Bridge</text>
+
+            <line x1="298" y1="72" x2="340" y2="72" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#arrow-blue)"></line>
+
+            <!-- DC Bus -->
+            <rect x="343" y="34" width="128" height="76" rx="8" class="svg-box"></rect>
+            <text x="407" y="64" text-anchor="middle" class="svg-title">DC Bus</text>
+            <text x="407" y="83" text-anchor="middle" class="svg-sub">Filter Capacitors</text>
+            <text x="407" y="100" text-anchor="middle" class="svg-sub">~560 V DC (DC+/BR)</text>
+
+            <line x1="471" y1="72" x2="513" y2="72" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#arrow-blue)"></line>
+
+            <!-- Inverter -->
+            <rect x="516" y="34" width="126" height="76" rx="8" class="svg-box"></rect>
+            <text x="579" y="64" text-anchor="middle" class="svg-title">Inverter</text>
+            <text x="579" y="83" text-anchor="middle" class="svg-sub">IGBT PWM Stage</text>
+            <text x="579" y="100" text-anchor="middle" class="svg-sub">DC &rarr; Var. AC</text>
+
+            <line x1="642" y1="72" x2="684" y2="72" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#arrow-blue)"></line>
+
+            <!-- Motor -->
+            <rect x="687" y="34" width="117" height="76" rx="8" class="svg-box-accent"></rect>
+            <text x="745" y="64" text-anchor="middle" class="svg-title">3~ Motor</text>
+            <text x="745" y="83" text-anchor="middle" class="svg-sub">3.7 kW, 4-Pole</text>
+            <text x="745" y="100" text-anchor="middle" class="svg-sub">(U, V, W)</text>
+
+            <!-- Control Board -->
+            <rect x="260" y="166" width="340" height="80" rx="8" class="svg-box-control"></rect>
+            <text x="430" y="194" text-anchor="middle" class="svg-title">Control Board (MCU, Gate Drivers, I/O &amp; Keypad)</text>
+            <text x="430" y="214" text-anchor="middle" class="svg-sub">V/f Algorithm &bull; Fault Protection &bull; DI1 / CM / AI1 / RO</text>
+            <text x="430" y="232" text-anchor="middle" class="svg-sub">Parameters P01&ndash;P05</text>
+
+            <!-- Feedback & PWM lines -->
+            <line x1="407" y1="110" x2="407" y2="162" stroke="var(--orange)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-orange)"></line>
+            <text x="398" y="142" text-anchor="end" class="svg-label-sm">V<sub>DC</sub> Sense</text>
+
+            <line x1="579" y1="166" x2="579" y2="114" stroke="var(--orange)" stroke-width="2.2" marker-end="url(#arrow-orange)"></line>
+            <text x="588" y="142" text-anchor="start" class="svg-label-sm">PWM Gate Signals</text>
+
+            <path d="M 663 72 L 663 206 L 604 206" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-orange)"></path>
+            <text x="668" y="152" text-anchor="start" class="svg-label-sm">I<sub>out</sub> Sense</text>
+          </svg>
+        </div>
+
+        <h3>3. Constant V/f Control &amp; Base Frequency Errors</h3>
+        <p>
+          In scalar <strong>V/f (Volts-per-Hertz)</strong> control, stator magnetic flux &Phi; is proportional to the ratio of applied voltage to frequency (&Phi; &prop; V / f). For a 415 V, 50 Hz motor, rated flux requires maintaining 415 / 50 = <strong>8.3 V/Hz</strong> up to the base frequency.
+        </p>
+        <ul class="styled-list">
+          <li><strong>Base frequency set too high (e.g., P04 = 60 Hz on a 50 Hz motor):</strong> At 50 Hz output, the VFD only supplies 415 &times; (50 / 60) &approx; 346 V. Because voltage is too low for 50 Hz, core flux drops, peak torque collapses, slip increases, and the motor draws excessive current and overheats.</li>
+          <li><strong>Base frequency set too low (e.g., P04 = 40 Hz on a 50 Hz motor):</strong> The VFD hits full 415 V early at 40 Hz. Excess V/f ratio drives the stator core into magnetic saturation, causing high magnetizing current, core heating, and nuisance overcurrent trips.</li>
+        </ul>
+
+        <h3>4. Panel Wiring Terminals</h3>
+        <h4>Power Terminals</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Terminal</th>
+                <th>Function</th>
+                <th>Connection Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>R, S, T</code></td>
+                <td>3-Phase AC Mains Input (L1, L2, L3)</td>
+                <td>Connects from MCCB/isolator to VFD input rectifier. Never wire mains to U, V, W.</td>
+              </tr>
+              <tr>
+                <td><code>U, V, W</code></td>
+                <td>3-Phase PWM Output (T1, T2, T3)</td>
+                <td>Connects to motor stator terminals U1, V1, W1. Swapping any two leads reverses rotation.</td>
+              </tr>
+              <tr>
+                <td><code>PE</code></td>
+                <td>Protective Earth</td>
+                <td>Dedicated low-impedance ground to panel earth bar and motor frame for safety and EMC.</td>
+              </tr>
+              <tr>
+                <td><code>DC+ / BR</code></td>
+                <td>DC Bus Positive &amp; Braking Resistor</td>
+                <td>Connects external dynamic braking resistor across DC+ and BR (B1/B2) to absorb regenerative energy during fast stops.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Control Terminals</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Terminal</th>
+                <th>Function</th>
+                <th>Connection Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>DI1</code></td>
+                <td>Digital Input 1 (Run/Stop)</td>
+                <td>Starts/stops motor when P05 = Terminal. Activated by closing contact to CM (or +24V depending on sink/source jumper).</td>
+              </tr>
+              <tr>
+                <td><code>CM</code></td>
+                <td>Digital Common (0 V)</td>
+                <td>Reference common for digital inputs DI1&ndash;DIn in NPN/sinking configuration.</td>
+              </tr>
+              <tr>
+                <td><code>+24V</code></td>
+                <td>Internal 24 V DC Supply</td>
+                <td>Control supply for sourcing digital inputs, selector switches, or external relay coils (current-limited).</td>
+              </tr>
+              <tr>
+                <td><code>AI1</code></td>
+                <td>Analog Input 1</td>
+                <td>Accepts 0&ndash;10 V DC or 4&ndash;20 mA speed reference from potentiometer or PLC analog output.</td>
+              </tr>
+              <tr>
+                <td><code>RO</code></td>
+                <td>Relay Output (Dry Contact)</td>
+                <td>Programmable NO/NC status relay (commonly assigned to Fault alarm or Drive Running feedback).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="safety-callout" role="note" aria-label="Electrical safety warning">
+          <strong>Safety Warning &mdash; Isolation, LOTO &amp; DC Bus Discharge:</strong>
+          Before opening a VFD panel or touching terminals, switch off the upstream isolator, apply Lockout/Tagout (LOTO), and perform a live-dead-live check. Even after AC mains are isolated, internal DC bus capacitors retain lethal voltage (~560&ndash;700 V DC). Wait at least 5&ndash;10 minutes (per manufacturer label) and verify with a CAT III/IV DC voltmeter across DC+ and DC&minus; that voltage has discharged below <strong>30 V DC</strong> before servicing.
+        </div>
+
+        <h3>5. Key Drive Parameters</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Parameter</th>
+                <th>Description &amp; Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>P01</code></td>
+                <td>Acceleration Time (s)</td>
+                <td>Ramp duration from 0 Hz to base frequency. Too short causes high inrush/accel current and OC1 trips.</td>
+              </tr>
+              <tr>
+                <td><code>P02</code></td>
+                <td>Deceleration Time (s)</td>
+                <td>Ramp duration from running frequency to 0 Hz. Too short causes motor regeneration to pump up DC bus and trip OV1.</td>
+              </tr>
+              <tr>
+                <td><code>P03</code></td>
+                <td>Motor Rated Current (A)</td>
+                <td>Must match motor nameplate FLA (7.5 A here). Governs electronic thermal overload (I&sup2;t) and OC/OL protection thresholds.</td>
+              </tr>
+              <tr>
+                <td><code>P04</code></td>
+                <td>Base Frequency (Hz)</td>
+                <td>Frequency where output reaches full 415 V (50 Hz for standard IEC motors). Incorrect setting distorts the V/f slope.</td>
+              </tr>
+              <tr>
+                <td><code>P05</code></td>
+                <td>Run Command Source</td>
+                <td>Selects <strong>Keypad</strong> (local RUN/STOP keys) or <strong>Terminal</strong> (external DI1&ndash;CM switch/PLC contact).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6. Common VFD Fault Codes</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fault Code</th>
+                <th>Meaning</th>
+                <th>Common Cause</th>
+                <th>First Diagnostic Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OC</code></td>
+                <td>Overcurrent</td>
+                <td>Accel time too short, mechanical jam, phase-to-phase short on U/V/W.</td>
+                <td>Disconnect motor/check load rotation; increase P01 acceleration time.</td>
+              </tr>
+              <tr>
+                <td><code>OV</code></td>
+                <td>Overvoltage (DC Bus)</td>
+                <td>Decel time too short on high-inertia load, high mains surge, open braking resistor.</td>
+                <td>Measure DC bus voltage; increase P02 deceleration time or fit braking resistor.</td>
+              </tr>
+              <tr>
+                <td><code>UV</code></td>
+                <td>Undervoltage (DC Bus)</td>
+                <td>Mains sag, loose R/S/T lug, blown input fuse, momentary power dip.</td>
+                <td>Measure 3-phase input voltages across R-S-T and check upstream breaker/connections.</td>
+              </tr>
+              <tr>
+                <td><code>OL</code></td>
+                <td>Motor Overload</td>
+                <td>P03 rated current set too low, mechanical overload, low-speed cooling loss, wrong V/f.</td>
+                <td>Verify P03 against motor nameplate FLA; check shaft load and P04 base frequency.</td>
+              </tr>
+              <tr>
+                <td><code>OH</code></td>
+                <td>Overheat (Heatsink)</td>
+                <td>Blocked panel ventilation, failed VFD cooling fan, high ambient temperature, high carrier freq.</td>
+                <td>Inspect heatsink dust, verify cooling fan spins, check cabinet airflow.</td>
+              </tr>
+              <tr>
+                <td><code>GF</code></td>
+                <td>Ground Fault</td>
+                <td>Motor winding or cable insulation breakdown to earth, moisture in terminal box.</td>
+                <td>Disconnect motor from U/V/W and Megger motor windings/cable to PE.</td>
+              </tr>
+              <tr>
+                <td><code>PF</code></td>
+                <td>Input / Output Phase Loss</td>
+                <td>Missing incoming phase on R/S/T or loose/broken motor lead on U/V/W.</td>
+                <td>Isolate, inspect terminal torque on R/S/T and U/V/W, check fuses and motor continuity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. PRETEST -->
+      <section id="panel-pretest" class="tab-panel" role="tabpanel" aria-labelledby="tab-pretest" hidden>
+        <h2>Pretest</h2>
+        <p>Answer these 5 questions on VFD fundamentals before proceeding to the troubleshooting procedure and bench simulation.</p>
+        <form id="pretest-form" class="quiz-form" novalidate></form>
+      </section>
+
+      <!-- 4. PROCEDURE -->
+      <section id="panel-procedure" class="tab-panel" role="tabpanel" aria-labelledby="tab-procedure" hidden>
+        <h2>Procedure</h2>
+        <p>Follow this disciplined 10-step industrial fault-finding sequence whenever diagnosing a malfunctioning VFD panel:</p>
+
+        <ol class="procedure-steps">
+          <li>
+            <strong>Isolate and prove dead:</strong> Open the main isolator, apply LOTO padlocks/tags, wait for the specified DC bus discharge time, and verify zero AC and DC (&lt; 30 V DC across DC+/DC&minus;) with a tested voltmeter.
+          </li>
+          <li>
+            <strong>Read the nameplate and fault history:</strong> Record motor nameplate ratings (3.7 kW, 415 V, 7.5 A, 50 Hz, 4-pole, 1440 rpm) and inspect the VFD's stored fault log (OC, OV, OL, etc.) before resetting anything.
+          </li>
+          <li>
+            <strong>Inspect power wiring:</strong> Verify R, S, T incoming supply integrity, check U, V, W phase sequence to U1, V1, W1, confirm PE ground continuity, and check lug tightness/discoloration.
+          </li>
+          <li>
+            <strong>Inspect control wiring:</strong> Check DI1&ndash;CM run circuit continuity, +24V/AI1 speed reference, RO fault relay, and cable shield termination.
+          </li>
+          <li>
+            <strong>Megger the motor:</strong> Disconnect motor leads from VFD terminals U, V, W before applying a 500 V/1000 V insulation resistance tester to protect the drive's IGBT semiconductors. Confirm phase-to-earth &gt; 100 M&Omega; and balanced phase resistance.
+          </li>
+          <li>
+            <strong>Reset to defaults and enter nameplate data:</strong> Reconnect verified motor leads, restore power safely, perform a parameter reset if configuration is corrupted, and enter motor rated current (P03) and base frequency (P04).
+          </li>
+          <li>
+            <strong>Set process parameters:</strong> Configure P01 (acceleration time), P02 (deceleration time), and P05 (run command source: Keypad or Terminal) to match the application.
+          </li>
+          <li>
+            <strong>Low-speed trial run:</strong> Start the drive at low speed (or jog) and confirm smooth rotation, correct direction (FWD), and balanced phase current without mechanical binding.
+          </li>
+          <li>
+            <strong>Ramp to full speed:</strong> Run up to 50 Hz (1440 rpm), monitor output current and DC bus voltage, then command Stop to verify controlled deceleration without OV trips.
+          </li>
+          <li>
+            <strong>Record the result:</strong> Document the root cause, corrective actions, final parameter values, and operating current/voltage in the maintenance work order log.
+          </li>
+        </ol>
+
+        <h3>Symptom &rarr; Cause &rarr; Fix Reference</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Observed Symptom</th>
+                <th>Likely Root Cause</th>
+                <th>Corrective Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Motor runs backwards</td>
+                <td>Two output phases (e.g., V and W) swapped between drive and motor</td>
+                <td>Isolate safely and swap any two motor leads (V &harr; W) at U/V/W or motor box</td>
+              </tr>
+              <tr>
+                <td>OC1 trip during startup</td>
+                <td>Acceleration ramp (P01) too short for driven inertia</td>
+                <td>Increase P01 acceleration time so accel current stays below 1.5 &times; P03</td>
+              </tr>
+              <tr>
+                <td>Drive stays READY, ignores Start</td>
+                <td>P05 set to Terminal while DI1&ndash;CM circuit is open</td>
+                <td>Close DI1&ndash;CM terminal run loop or switch P05 to Keypad for local start</td>
+              </tr>
+              <tr>
+                <td>OL1 trip with normal/light load</td>
+                <td>P03 motor rated current set much lower than nameplate 7.5 A</td>
+                <td>Set P03 to nameplate rated current (7.5 A)</td>
+              </tr>
+              <tr>
+                <td>OV1 trip while stopping</td>
+                <td>Deceleration ramp (P02) too short; motor regenerates into DC bus</td>
+                <td>Increase P02 deceleration time (or fit a dynamic braking resistor)</td>
+              </tr>
+              <tr>
+                <td>Motor runs hot and weak at 50 Hz</td>
+                <td>Base frequency P04 set above 50 Hz (e.g., 60 Hz), starving flux</td>
+                <td>Set P04 back to nameplate base frequency (50 Hz)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. SIMULATION -->
+      <section id="panel-simulation" class="tab-panel" role="tabpanel" aria-labelledby="tab-simulation" hidden>
+        <div class="sim-header-row">
+          <div>
+            <h2>VFD Troubleshooting Bench</h2>
+            <p class="sim-sub">Select a work order, diagnose the fault, fix the wiring or parameters, test Run/Stop, and click <strong>Verify fix</strong>.</p>
+          </div>
+          <div class="solved-counter" id="solved-counter" aria-live="polite">
+            Solved: <strong>0</strong> / 7
+          </div>
+        </div>
+
+        <!-- Work order bar -->
+        <div class="work-order-bar">
+          <div class="wo-select-group">
+            <label for="work-order-select">Active Work Order</label>
+            <select id="work-order-select">
+              <option value="1">1. Motor runs backwards (U/V/W leads swapped)</option>
+              <option value="2">2. OC1 trip on start (acceleration time too short)</option>
+              <option value="3">3. Run command ignored (P05 = Terminal, DI1 open)</option>
+              <option value="4">4. OL1 trip with light load (P03 too low)</option>
+              <option value="5">5. OV1 trip while stopping (deceleration time too short)</option>
+              <option value="6">6. Motor hot and weak (base frequency 60 Hz vs 50 Hz)</option>
+              <option value="7">7. Challenge: two faults together (wrong direction + OV on stop)</option>
+            </select>
+          </div>
+          <div class="wo-actions">
+            <button type="button" id="show-hint-btn" class="btn btn-secondary">Show hint</button>
+            <button type="button" id="reload-wo-btn" class="btn btn-secondary">Reload fault</button>
+            <button type="button" id="verify-fix-btn" class="btn btn-primary">Verify fix</button>
+          </div>
+        </div>
+
+        <div id="wo-status-banner" class="wo-banner" aria-live="polite">
+          <strong>Work Order 1:</strong> Motor runs backwards (U/V/W leads swapped). Inspect wiring and parameters, test operation, then verify.
+        </div>
+
+        <div id="hint-box" class="hint-box" hidden></div>
+        <div id="verify-box" class="verify-box" hidden aria-live="polite"></div>
+
+        <!-- Nameplate reference strip -->
+        <div class="nameplate-strip" aria-label="Motor Nameplate Specifications">
+          <span class="np-title">Motor Nameplate:</span>
+          <span><strong>3.7 kW</strong></span>
+          <span><strong>415 V</strong> (3~)</span>
+          <span><strong>7.5 A</strong></span>
+          <span><strong>50 Hz</strong></span>
+          <span><strong>4 Pole</strong></span>
+          <span><strong>1440 rpm</strong></span>
+        </div>
+
+        <!-- Main Workbench Grid -->
+        <div class="sim-grid">
+          <!-- Left Column: Wiring Diagram + Motor Fan -->
+          <div class="sim-col">
+            <div class="sim-card">
+              <div class="card-title-row">
+                <h3>Panel &amp; Motor Wiring Diagram</h3>
+                <span class="lock-badge" id="lock-badge" hidden>Locked while running</span>
+              </div>
+
+              <div class="wiring-svg-wrap">
+                <svg id="wiring-svg" class="wiring-svg" viewBox="0 0 520 290" role="img" aria-label="VFD panel wiring diagram showing R S T mains, U V W output to motor U1 V1 W1, and DI1 CM control terminals">
+                  <!-- Mains Supply -->
+                  <rect x="12" y="20" width="90" height="110" rx="6" class="w-box"></rect>
+                  <text x="57" y="38" text-anchor="middle" class="w-hdr">3~ MAINS</text>
+                  <text x="57" y="53" text-anchor="middle" class="w-sub">415V 50Hz</text>
+                  <text x="86" y="75" text-anchor="end" class="w-term">L1</text>
+                  <text x="86" y="95" text-anchor="end" class="w-term">L2</text>
+                  <text x="86" y="115" text-anchor="end" class="w-term">L3</text>
+
+                  <!-- Mains to Drive lines -->
+                  <line x1="102" y1="71" x2="150" y2="71" stroke="#b45309" stroke-width="3"></line>
+                  <line x1="102" y1="91" x2="150" y2="91" stroke="#334155" stroke-width="3"></line>
+                  <line x1="102" y1="111" x2="150" y2="111" stroke="#1d4ed8" stroke-width="3"></line>
+
+                  <!-- VFD Drive Unit -->
+                  <rect x="150" y="14" width="160" height="258" rx="8" class="w-drive"></rect>
+                  <text x="230" y="36" text-anchor="middle" class="w-hdr">VFD DRIVE</text>
+                  <text x="230" y="51" text-anchor="middle" class="w-sub">3.7 kW / 415 V</text>
+
+                  <!-- Input Terminals R S T -->
+                  <circle cx="158" cy="71" r="5" class="w-pin"></circle>
+                  <text x="169" y="75" class="w-term">R</text>
+                  <circle cx="158" cy="91" r="5" class="w-pin"></circle>
+                  <text x="169" y="95" class="w-term">S</text>
+                  <circle cx="158" cy="111" r="5" class="w-pin"></circle>
+                  <text x="169" y="115" class="w-term">T</text>
+
+                  <!-- Output Terminals U V W -->
+                  <circle cx="302" cy="71" r="5" class="w-pin"></circle>
+                  <text x="291" y="75" text-anchor="end" class="w-term">U</text>
+                  <circle cx="302" cy="91" r="5" class="w-pin"></circle>
+                  <text x="291" y="95" text-anchor="end" class="w-term">V</text>
+                  <circle cx="302" cy="111" r="5" class="w-pin"></circle>
+                  <text x="291" y="115" text-anchor="end" class="w-term">W</text>
+
+                  <!-- Internal Power divider -->
+                  <line x1="164" y1="142" x2="296" y2="142" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                  <text x="230" y="160" text-anchor="middle" class="w-sub">CONTROL I/O</text>
+
+                  <!-- Control Terminals DI1 and CM -->
+                  <circle cx="302" cy="192" r="5" class="w-pin-ctrl"></circle>
+                  <text x="291" y="196" text-anchor="end" class="w-term">DI1</text>
+                  <circle cx="302" cy="236" r="5" class="w-pin-ctrl"></circle>
+                  <text x="291" y="240" text-anchor="end" class="w-term">CM</text>
+
+                  <!-- Power routing U, V, W -> U1, V1, W1 (updated dynamically by JS) -->
+                  <path id="lead-u" d="M 307 71 L 395 71" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round"></path>
+                  <path id="lead-v" d="M 307 91 L 395 91" fill="none" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"></path>
+                  <path id="lead-w" d="M 307 111 L 395 111" fill="none" stroke="#1a77ab" stroke-width="3.5" stroke-linecap="round"></path>
+
+                  <!-- Swapped badge -->
+                  <text id="swap-svg-label" x="351" y="134" text-anchor="middle" class="w-warn" hidden>V &harr; W SWAPPED</text>
+
+                  <!-- Control loop DI1 - CM -->
+                  <path id="ctrl-wire-top" d="M 307 192 L 365 192 L 365 204" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"></path>
+                  <path id="ctrl-wire-bot" d="M 307 236 L 365 236 L 365 224" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"></path>
+                  <line id="ctrl-switch-blade" x1="365" y1="204" x2="365" y2="224" stroke="#15803d" stroke-width="3" stroke-linecap="round"></line>
+                  <text id="ctrl-svg-label" x="382" y="218" class="w-ok">DI1&ndash;CM CLOSED</text>
+
+                  <!-- Motor Terminal Box -->
+                  <rect x="398" y="34" width="110" height="104" rx="8" class="w-box"></rect>
+                  <text x="453" y="54" text-anchor="middle" class="w-hdr">3~ MOTOR</text>
+                  <circle cx="406" cy="71" r="5" class="w-pin"></circle>
+                  <text x="417" y="75" class="w-term">U1</text>
+                  <circle cx="406" cy="91" r="5" class="w-pin"></circle>
+                  <text x="417" y="95" class="w-term">V1</text>
+                  <circle cx="406" cy="111" r="5" class="w-pin"></circle>
+                  <text x="417" y="115" class="w-term">W1</text>
+                </svg>
+              </div>
+
+              <div class="wiring-controls">
+                <div class="toggle-field">
+                  <input type="checkbox" id="toggle-swapped" class="sim-input">
+                  <label for="toggle-swapped">Swap U/V/W motor leads (V &harr; W swapped)</label>
+                </div>
+                <div class="toggle-field">
+                  <input type="checkbox" id="toggle-di1" class="sim-input" checked>
+                  <label for="toggle-di1">DI1&ndash;CM run contact connected (closed)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Motor Fan Animation Card -->
+            <div class="sim-card motor-card">
+              <h3>Motor Shaft &amp; Cooling Fan</h3>
+              <div class="motor-visual-row">
+                <svg class="motor-fan-svg" viewBox="0 0 160 160" role="img" aria-label="Animated motor cooling fan">
+                  <circle cx="80" cy="80" r="68" class="fan-housing"></circle>
+                  <circle cx="80" cy="80" r="58" class="fan-ring"></circle>
+                  <g id="fan-rotor" transform="rotate(0 80 80)">
+                    <path d="M80 80 C68 55, 72 28, 86 26 C95 36, 94 60, 80 80 Z" class="fan-blade"></path>
+                    <path d="M80 80 C95 57, 120 48, 130 59 C125 72, 104 82, 80 80 Z" class="fan-blade"></path>
+                    <path d="M80 80 C106 81, 124 98, 118 113 C106 116, 89 102, 80 80 Z" class="fan-blade"></path>
+                    <path d="M80 80 C92 105, 88 132, 74 134 C65 124, 66 100, 80 80 Z" class="fan-blade"></path>
+                    <path d="M80 80 C65 103, 40 112, 30 101 C35 88, 56 78, 80 80 Z" class="fan-blade"></path>
+                    <path d="M80 80 C54 79, 36 62, 42 47 C54 44, 71 58, 80 80 Z" class="fan-blade"></path>
+                    <circle cx="80" cy="80" r="13" class="fan-hub"></circle>
+                    <circle cx="80" cy="71" r="2.5" fill="var(--bg)"></circle>
+                  </g>
+                </svg>
+
+                <div class="motor-readout">
+                  <div class="motor-stat">
+                    <span class="stat-label">Shaft Speed</span>
+                    <span class="stat-val" id="fan-rpm-readout">0 rpm</span>
+                  </div>
+                  <div class="motor-stat">
+                    <span class="stat-label">Rotation</span>
+                    <span class="stat-val" id="fan-dir-readout">STOPPED (FWD wired)</span>
+                  </div>
+                  <div class="motor-stat" id="reduced-motion-note" hidden>
+                    <span class="stat-note">Reduced motion enabled: blade animation paused.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: LCD Keypad + Controls + Parameters + Log -->
+          <div class="sim-col">
+            <!-- LCD Keypad Display -->
+            <div class="sim-card keypad-card">
+              <h3>VFD Keypad &amp; Operator Controls</h3>
+              <div class="lcd-screen" role="region" aria-label="VFD LCD Display" aria-live="polite">
+                <div class="lcd-top-row">
+                  <span class="lcd-label">STATUS</span>
+                  <span class="lcd-status" id="lcd-status">READY</span>
+                </div>
+                <div class="lcd-metrics-grid">
+                  <div class="lcd-cell">
+                    <span class="lcd-key">OUTPUT FREQ</span>
+                    <span class="lcd-val" id="lcd-freq">0.0 Hz</span>
+                  </div>
+                  <div class="lcd-cell">
+                    <span class="lcd-key">CURRENT</span>
+                    <span class="lcd-val" id="lcd-current">0.0 A</span>
+                  </div>
+                  <div class="lcd-cell">
+                    <span class="lcd-key">DC BUS</span>
+                    <span class="lcd-val" id="lcd-dcbus">560 V</span>
+                  </div>
+                  <div class="lcd-cell">
+                    <span class="lcd-key">SPEED</span>
+                    <span class="lcd-val" id="lcd-rpm">0 rpm</span>
+                  </div>
+                  <div class="lcd-cell">
+                    <span class="lcd-key">DIRECTION</span>
+                    <span class="lcd-val" id="lcd-dir">FWD</span>
+                  </div>
+                  <div class="lcd-cell">
+                    <span class="lcd-key">RUN SOURCE</span>
+                    <span class="lcd-val" id="lcd-source">Keypad</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="keypad-buttons">
+                <button type="button" id="btn-run" class="btn btn-run">Run</button>
+                <button type="button" id="btn-stop" class="btn btn-stop" disabled>Stop</button>
+                <button type="button" id="btn-reset" class="btn btn-reset" disabled>Reset fault</button>
+              </div>
+            </div>
+
+            <!-- Parameter Panel -->
+            <div class="sim-card">
+              <h3>Drive Parameters</h3>
+              <div class="param-grid">
+                <div class="param-field">
+                  <label for="param-p01">P01 &mdash; Acceleration Time (s)</label>
+                  <input type="number" id="param-p01" class="sim-input" min="0.1" max="120" step="0.5" value="10">
+                </div>
+                <div class="param-field">
+                  <label for="param-p02">P02 &mdash; Deceleration Time (s)</label>
+                  <input type="number" id="param-p02" class="sim-input" min="0.1" max="120" step="0.5" value="10">
+                </div>
+                <div class="param-field">
+                  <label for="param-p03">P03 &mdash; Motor Rated Current (A)</label>
+                  <input type="number" id="param-p03" class="sim-input" min="0.5" max="30" step="0.1" value="7.5">
+                </div>
+                <div class="param-field">
+                  <label for="param-p04">P04 &mdash; Base Frequency (Hz)</label>
+                  <input type="number" id="param-p04" class="sim-input" min="10" max="120" step="1" value="50">
+                </div>
+                <div class="param-field param-field-full">
+                  <label for="param-p05">P05 &mdash; Run Command Source</label>
+                  <select id="param-p05" class="sim-input">
+                    <option value="Keypad">Keypad</option>
+                    <option value="Terminal">Terminal</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diagnostic Log Box -->
+            <div class="sim-card">
+              <div class="card-title-row">
+                <h3>Diagnostic Event Log</h3>
+                <button type="button" id="clear-log-btn" class="btn-link">Clear log</button>
+              </div>
+              <div id="sim-log" class="sim-log" role="log" aria-live="polite" aria-label="Simulation event log"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. POSTTEST -->
+      <section id="panel-posttest" class="tab-panel" role="tabpanel" aria-labelledby="tab-posttest" hidden>
+        <h2>Posttest</h2>
+        <p>Evaluate your VFD troubleshooting skills with these 7 scenario-based questions.</p>
+        <form id="posttest-form" class="quiz-form" novalidate></form>
+      </section>
+
+      <!-- 7. REFERENCES -->
+      <section id="panel-references" class="tab-panel" role="tabpanel" aria-labelledby="tab-references" hidden>
+        <h2>References</h2>
+        <ol class="ref-list">
+          <li>
+            <strong>Bose, B. K.</strong>, <em>Modern Power Electronics and AC Drives</em>, Prentice Hall / Pearson Education. (Covers three-phase PWM inverter topologies, scalar V/f control, and induction motor drive dynamics.)
+          </li>
+          <li>
+            <strong>Mohan, N., Undeland, T. M., &amp; Robbins, W. P.</strong>, <em>Power Electronics: Converters, Applications, and Design</em>, John Wiley &amp; Sons. (Detailed treatment of diode rectifiers, DC bus filtering, IGBT switching, and dynamic braking.)
+          </li>
+          <li>
+            <strong>Dubey, G. K.</strong>, <em>Fundamentals of Electrical Drives</em>, Narosa Publishing House / Alpha Science. (Principles of induction motor speed-torque characteristics, braking regimes, and thermal overload rating.)
+          </li>
+          <li>
+            <strong>IEC 61800 Series</strong>, <em>Adjustable Speed Electrical Power Drive Systems</em> (Parts 1&ndash;5, International Electrotechnical Commission). (Standards for rating, EMC installation, shielded motor cables, and electrical/functional safety.)
+          </li>
+          <li>
+            <strong>Manufacturer Drive Manual</strong>, <em>Industrial 3-Phase 415 V, 3.7 kW AC Variable Frequency Drive &mdash; Hardware Wiring, Parameter Group P01&ndash;P05, and Fault Troubleshooting Guide</em>. (Reference for terminal torque specs, DC bus discharge wait times, and trip thresholds.)
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8. FEEDBACK -->
+      <section id="panel-feedback" class="tab-panel" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+        <h2>Feedback</h2>
+        <p>Share your experience with this VFD troubleshooting virtual lab. Responses stay local on your device.</p>
+
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <fieldset class="rating-fieldset">
+            <legend>Overall Lab Rating (1 = Poor, 5 = Excellent)</legend>
+            <div class="rating-options">
+              <label class="rating-pill"><input type="radio" name="rating" value="1"> <span>1</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="2"> <span>2</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="3"> <span>3</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="4"> <span>4</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="5"> <span>5</span></label>
+            </div>
+          </fieldset>
+
+          <div class="feedback-field">
+            <label for="fb-clear">What was clear and helpful?</label>
+            <textarea id="fb-clear" rows="4" placeholder="e.g., The work orders and DC bus trip messages made the VFD behaviour easy to follow..."></textarea>
+          </div>
+
+          <div class="feedback-field">
+            <label for="fb-improve">What should improve?</label>
+            <textarea id="fb-improve" rows="4" placeholder="e.g., Suggestions for additional faults, diagrams, or explanations..."></textarea>
+          </div>
+
+          <div class="feedback-actions">
+            <button type="submit" id="copy-feedback-btn" class="btn btn-primary">Copy feedback</button>
+            <span id="feedback-status" class="feedback-status" aria-live="polite"></span>
+          </div>
+
+          <div id="feedback-preview-wrap" class="feedback-preview-wrap" hidden>
+            <label for="feedback-preview">Formatted Feedback Text</label>
+            <textarea id="feedback-preview" rows="6" readonly></textarea>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
