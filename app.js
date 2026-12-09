@@ -301,6 +301,7 @@
   const clearLogBtn = document.getElementById('clear-log-btn');
 
   const solvedSet = new Set();
+  const telemetryListeners = [];
 
   const simState = {
     workOrderId: '1',
@@ -310,6 +311,7 @@
     current: 0,
     dcBus: 560,
     rpm: 0,
+    simTime: 0,
     timerId: null,
     fanAngle: 0,
     lastAnimTs: null,
@@ -436,7 +438,49 @@
     }
   }
 
-  function triggerFault(code, message, peakDcBus) {
+  function buildSnapshot(eventName, extra) {
+    const params = getParams();
+    const outputVoltage =
+      simState.frequency <= 0 ? 0 : Math.min(415, 415 * (simState.frequency / params.p04));
+    const snap = {
+      event: eventName || 'tick',
+      workOrderId: simState.workOrderId,
+      simTime: Number(simState.simTime.toFixed(1)),
+      status: simState.status,
+      faultCode: simState.faultCode,
+      frequency: Number(simState.frequency.toFixed(1)),
+      outputVoltage: Number(outputVoltage.toFixed(1)),
+      current: Number(simState.current.toFixed(2)),
+      dcBus: Math.round(simState.dcBus),
+      rpm: Math.round(simState.rpm),
+      direction: params.swappedLeads ? 'REV' : 'FWD',
+      p01: params.p01,
+      p02: params.p02,
+      p03: params.p03,
+      p04: params.p04,
+      p05: params.p05,
+      swappedLeads: params.swappedLeads,
+      di1Connected: params.di1Connected
+    };
+    if (extra) {
+      Object.assign(snap, extra);
+    }
+    return snap;
+  }
+
+  function emitTelemetry(eventName, extra) {
+    if (telemetryListeners.length === 0) return;
+    const snap = buildSnapshot(eventName, extra);
+    telemetryListeners.forEach((fn) => {
+      try {
+        fn(snap);
+      } catch (_) {
+        // Isolate listener errors
+      }
+    });
+  }
+
+  function triggerFault(code, message, peakDcBus, peakCurrent) {
     stopSimTimer();
     simState.status = 'FAULT';
     simState.faultCode = code;
@@ -446,6 +490,10 @@
     simState.rpm = 0;
     addLog(message, 'fault');
     updateDisplays();
+    emitTelemetry('fault', {
+      peakDcBus: peakDcBus !== undefined ? Math.round(peakDcBus) : Math.round(simState.dcBus),
+      peakCurrent: peakCurrent !== undefined ? Number(peakCurrent.toFixed(2)) : 0
+    });
   }
 
   function loadWorkOrder(id) {
@@ -458,6 +506,7 @@
     simState.current = 0;
     simState.dcBus = 560;
     simState.rpm = 0;
+    simState.simTime = 0;
     simState.loggedWarnRun = false;
 
     inputP01.value = wo.initial.p01;
@@ -478,11 +527,13 @@
     updateWiringSvg();
     updateDisplays();
     addLog('Loaded Work Order ' + wo.id + ': ' + wo.title + '.', '');
+    emitTelemetry('init');
   }
 
   function stepSimulation() {
     const params = getParams();
     const dtSim = 0.4; // 100 ms real tick * 4x time scale
+    simState.simTime += dtSim;
 
     if (simState.status === 'ACCEL') {
       const accelCurrent = 2.4 + 22 / params.p01;
@@ -506,7 +557,7 @@
               ' A trip level (P01 = ' +
               params.p01 +
               ' s).';
-        triggerFault(code, msg);
+        triggerFault(code, msg, 560, accelCurrent);
         return;
       }
 
@@ -548,6 +599,7 @@
         }
       }
       updateDisplays();
+      emitTelemetry('tick');
       return;
     }
 
@@ -563,7 +615,9 @@
             steadyCurrent.toFixed(1) +
             ' A exceeded 1.5 × P03 (' +
             tripThreshold.toFixed(1) +
-            ' A).'
+            ' A).',
+          560,
+          steadyCurrent
         );
         return;
       }
@@ -572,6 +626,7 @@
       simState.dcBus = 560;
       simState.rpm = 1440;
       updateDisplays();
+      emitTelemetry('tick');
       return;
     }
 
@@ -585,7 +640,8 @@
             ' V, above the 720 V trip level (P02 = ' +
             params.p02 +
             ' s is too short).',
-          Math.round(decelDcBus)
+          Math.round(decelDcBus),
+          0
         );
         return;
       }
@@ -605,6 +661,7 @@
         addLog('Motor decelerated smoothly to 0.0 Hz (DC bus stayed safe at ' + Math.round(decelDcBus) + ' V).', 'ok');
       }
       updateDisplays();
+      emitTelemetry('tick');
     }
   }
 
@@ -618,11 +675,13 @@
         'warn'
       );
       updateDisplays();
+      emitTelemetry('run_ignored');
       return;
     }
 
     simState.status = 'ACCEL';
     simState.faultCode = '';
+    simState.simTime = 0;
     addLog(
       'Starting motor (' +
         params.p05 +
@@ -632,6 +691,7 @@
       ''
     );
     updateDisplays();
+    emitTelemetry('start');
     stopSimTimer();
     simState.timerId = setInterval(stepSimulation, 100);
   });
@@ -642,6 +702,7 @@
     simState.status = 'DECEL';
     addLog('Stop commanded: decelerating with P02 = ' + params.p02 + ' s.', '');
     updateDisplays();
+    emitTelemetry('stop_cmd');
   });
 
   btnReset.addEventListener('click', () => {
@@ -654,17 +715,22 @@
     simState.rpm = 0;
     addLog('Fault reset. Drive is READY.', '');
     updateDisplays();
+    emitTelemetry('reset');
   });
 
   [toggleSwapped, toggleDi1].forEach((el) => {
     el.addEventListener('change', () => {
       updateWiringSvg();
       updateDisplays();
+      emitTelemetry('param_change');
     });
   });
 
   [inputP01, inputP02, inputP03, inputP04, inputP05].forEach((el) => {
-    el.addEventListener('change', updateDisplays);
+    el.addEventListener('change', () => {
+      updateDisplays();
+      emitTelemetry('param_change');
+    });
   });
 
   woSelect.addEventListener('change', () => {
@@ -827,8 +893,23 @@
   });
 
   /* =========================================================================
-     5. Initialize Page
+     5. Initialize Page & Public Simulation Bridge
      ========================================================================= */
+  window.VFD_SIM = {
+    getSnapshot: function () {
+      return buildSnapshot('snapshot');
+    },
+    subscribe: function (listener) {
+      if (typeof listener === 'function') {
+        telemetryListeners.push(listener);
+      }
+      return function unsubscribe() {
+        const idx = telemetryListeners.indexOf(listener);
+        if (idx !== -1) telemetryListeners.splice(idx, 1);
+      };
+    }
+  };
+
   syncTabFromHash();
   if (window.VFD_QUIZZES) {
     buildQuiz('pretest-form', window.VFD_QUIZZES.pretest);

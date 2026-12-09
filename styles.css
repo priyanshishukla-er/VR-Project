@@ -1276,3 +1276,103 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Simulation Graphs & Observation Table Additions */
+.sim-extra-section {
+  margin-top: 1rem;
+}
+
+.sim-graphs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.sim-canvas-wrap {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem;
+}
+
+.sim-canvas {
+  display: block;
+  width: 100%;
+  height: 225px;
+}
+
+.sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-swatch.dashed {
+  height: 0;
+  border-top: 2px dashed;
+  background: transparent;
+}
+
+.sim-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sim-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.sim-table-scroll {
+  max-height: 270px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.data-table tr.row-fault td {
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.data-table tr.row-warn td {
+  background: var(--warn-bg);
+}
+
+.sim-table-empty {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 980px) {
+  .sim-graphs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
